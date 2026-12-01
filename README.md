@@ -21,13 +21,17 @@ Setiap folder proyek dilengkapi dengan dokumentasi `README.md` terpisah yang men
 | **Tugas 02** | Aplikasi Peminjaman Buku Perpustakaan: Validasi Pola Kode Buku (`BKxxxx`), Cek Duplikasi Pinjam, Hitung Jatuh Tempo, & Ekspor CSV. | Selesai | 📖 [Dokumentasi Tugas 2](./PeminjamanBuku/README.md) |
 | **Pertemuan 08** | Data Binding & Visualisasi `DataGridView`: Array 2D, `List(Of T)` Objek, `System.Data.DataTable`, `BindingSource`, & Pencarian Dinamis. | Selesai | 📖 [Dokumentasi Pertemuan 8](./DataMahasiswa/README.md) |
 | **Tugas 03 (Pertemuan 08)** | Aplikasi Inventaris Buku Perpustakaan: Filter Multi-Kriteria (Teks, Kategori, Stok Habis), Sorting Dinamis, & Rekapitulasi Stok. | Selesai | 📖 [Dokumentasi Tugas Pertemuan 8](./InventarisBuku/README.md) |
+| **Pertemuan 11** | Integrasi Windows API (Win32 P/Invoke), `GetTickCount64`, *Always on Top* (`SetWindowPos`), `MessageBeep`, & Global Hotkey (`WndProc`). | Selesai | 📖 [Dokumentasi Pertemuan 11](./Pertemuan11-WindowsAPI/README.md) |
+| **Pertemuan 12** | `MenuStrip`, `ToolStrip`, `StatusStrip`, & Multiple Document Interface (MDI): Singleton Form Anak, `LayoutMdi`, & `MdiWindowListItem`. | Selesai | 📖 [Dokumentasi Pertemuan 12](./Pertemuan12-MenuMDI/README.md) |
+| **Pertemuan 13** | Packaging Proyek WinForms (*Self-Contained*), Supabase Auth & REST API (`HttpClient`), serta PostgreSQL Row Level Security (RLS). | Selesai | 📖 [Dokumentasi Pertemuan 13](./Pertemuan13-PackagingProyek/README.md) |
 
 ---
 
 ## 🛠️ Teknologi & Tools
 - **Bahasa Pemrograman**: Visual Basic .NET (VB.NET)
-- **Framework**: .NET 8.0 / Windows Forms App (WinForms)
-- **Database Driver**: PostgreSQL (`Npgsql`) & `Microsoft.Extensions.Configuration`
+- **Framework**: .NET 8.0 / .NET 10.0 Windows Forms App (WinForms)
+- **Database & API**: PostgreSQL (`Npgsql`), Supabase Auth & PostgREST (`HttpClient`), Row Level Security (RLS)
+- **Native Interop**: Windows API / Win32 P/Invoke (`kernel32.dll`, `user32.dll`)
 - **IDE**: Microsoft Visual Studio 2022
 - **Version Control**: Git & GitHub
 
@@ -104,6 +108,23 @@ Setiap folder proyek dilengkapi dengan dokumentasi `README.md` terpisah yang men
 - **Pengurutan Dinamis (*Sorting*)**: Pengurutan tampilan data secara alfabetis maupun numerik via properti `BindingSource.Sort`.
 - **Sanitasi Filter**: Menangkal error parsing ekspresi filter terhadap karakter spesial via modul helper `ModPencarian`.
 - **Kalkulasi Real-Time**: Perhitungan otomatis jumlah buku yang tampil dan total stok fisik yang tersedia.
+
+### 📌 12. Pertemuan 11 — Integrasi Windows API (Win32 P/Invoke) & Global Hotkey
+- **Platform Invoke (P/Invoke)**: Pemanggilan fungsi native dari `kernel32.dll` (`GetTickCount64`) dan `user32.dll` (`SetWindowPos`, `RegisterHotKey`, `UnregisterHotKey`, `MessageBeep`) menggunakan `Declare Function` dan `<DllImport>`.
+- **Presenter Timer Bebas Drift**: Kalkulasi waktu sisa secara presisi berbasis uptime tick sistem dan transisi ke Mode Ringkas (*Compact Mode*).
+- **Global Hotkey & `WndProc`**: Registrasi pintasan tingkat OS (`Ctrl+Alt+F9` mulai/jeda, `Ctrl+Alt+F10` ulangi) dan intersepsi pesan `WM_HOTKEY` saat jendela tidak sedang fokus.
+- **Z-Order Pinning**: Mengunci posisi jendela agar selalu melayang di atas aplikasi lain (`HWND_TOPMOST`) tanpa mencuri fokus.
+
+### 📌 13. Pertemuan 12 — MenuStrip, ToolStrip, StatusStrip, & Multiple Document Interface (MDI)
+- **Arsitektur MDI**: Mengonfigurasi `FrmUtamaMdi` sebagai `IsMdiContainer = True` dan mengikat form anak (`FrmDataMahasiswa` & `FrmPendaftaran`) melalui `MdiParent`.
+- **Navigasi Terpadu**: Integrasi `MenuStrip` (dengan shortcut keyboard & `MdiWindowListItem`), `ToolStrip` akses cepat, dan `StatusStrip` dengan jam real-time.
+- **Pola Singleton Form Anak**: Fungsi generik `BukaFormAnak(Of T As {Form, New})` untuk mencegah terbukanya jendela ganda bertipe sama.
+- **Tata Letak Otomatis**: Pengaturan form anak dengan `LayoutMdi` (*Cascade*, *TileHorizontal*, *TileVertical*, *ArrangeIcons*).
+
+### 📌 14. Pertemuan 13 — Packaging Proyek WinForms, REST API Supabase, & Row Level Security (RLS)
+- **Keamanan Distribusi Desktop**: Menggunakan Supabase Auth & PostgREST (`HttpClient` + `Bearer` JWT) dengan *Publishable Key* (`sb_publishable_...`), tanpa menyimpan password database mentah di aplikasi klien.
+- **Row Level Security (RLS)**: Isolasi data per pengguna di PostgreSQL menggunakan `auth.uid() = pemilik_id` (kebijakan `USING` dan `WITH CHECK`) serta prinsip *Least Privilege*.
+- **Metadata & Self-Contained Publish**: Konfigurasi `AssemblyName`, `Product`, `Version`, `FileVersion`, `ApplicationIcon` pada `.vbproj`, serta penerbitan rilis mandiri (`win-x64 --self-contained`).
 
 ---
 
